@@ -366,13 +366,12 @@ function spawnSparkles() {
 }
 
 // ============ $FRANC HOLDER DETECTION ============
-let isHolder = false;
+let isHolder = localStorage.getItem('flc_holder') === 'true';   // last known status, refreshed just below
 let francBalance = 0;
 let unlockReason = localStorage.getItem('flc_reason') || null;  // "solana" | "ton" | "stars" | null
 let _lastStatusKey = 'wChecking';
 
 function refreshWalletStatusText(){
-  if (isHolder) return;
   const el = document.getElementById('walletStatus');
   if (el) el.textContent = t(_lastStatusKey);
 }
@@ -442,7 +441,7 @@ async function checkHolderStatus() {
       refreshWalletStatusText();
     }
   } catch (e) {
-    _lastStatusKey = 'wError';
+    _lastStatusKey = isHolder ? 'wChecking' : 'wError';
     refreshWalletStatusText();
   }
 }

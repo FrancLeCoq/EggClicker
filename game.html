@@ -362,7 +362,7 @@ window.addEventListener('unhandledrejection',function(e){console.error('REJ:',(e
     <img id="foxImg" src="assets/renards.png" alt="Renards">
     <div id="foxMsg"></div>
     <button class="fox-btn hunt" id="huntBtn">🔫 Call the hunter (10,000 🥚)</button>
-    <button class="fox-btn flee" id="fleeBtn">Pay 10,000 🥚 · or lose 50% if &lt; 10k</button>
+    <button class="fox-btn flee" id="fleeBtn">🏃 Let them feast (−50% 🥚)</button>
   </div>
 </div>
 <!-- HUNTER OVERLAY -->
@@ -383,7 +383,8 @@ const CFG={
   ap:'assets/'
 };
 const urlP=new URLSearchParams(location.search);
-let isUnlimited=urlP.get('mode')==='unlimited';
+// Unlimited only if the home screen really found $FRANC in the wallet (the URL alone is not enough)
+let isUnlimited=urlP.get('mode')==='unlimited'&&localStorage.getItem('flc_holder')==='true';
 
 // ============ I18N (FR / EN) ============
 let LANG=localStorage.getItem('francCoqLang')||'en';
@@ -417,10 +418,10 @@ const I18N={
     sessionEnded:'Session ended',sessionBody:'The 10 minutes are up. Link a <strong>$FRANC</strong> wallet to play unlimited.',
     progressSaved:'Your progress is saved.',connectWallet:'🪙 Connect my wallet',backHome:'Back to home',
     foxTitle:'🚨 FARM IN DANGER 🚨',foxCallHunter:'CALL THE HUNTER!',
-    foxBtnPay:'🔫 Call the hunter (10,000 🥚)',foxBtnSub:'Pay 10,000 🥚 · or lose 50% if < 10k',
+    foxBtnPay:'🔫 Call the hunter (10,000 🥚)',foxBtnSub:'🏃 Let them feast (−50% 🥚)',
     foxAttack:'A pack of foxes attacked your farm while you were away! All production is halted.<br><br><strong>Call the hunter for 10,000 eggs</strong> to save your farm.',
     foxAttackPoor:'A pack of foxes attacked your farm! You don\'t have enough eggs for the hunter.<br><br><strong>You lose 50% of your stash...</strong>',
-    foxSaved:'Farm saved!',foxFled:'The foxes fled!',
+    foxSaved:'Farm saved!',foxFled:'The foxes fled!',foxFeast:'The foxes had a feast',
     prod:{
       chick:{n:'Curious Chick',d:'Not much, but it\'s a start.'},
       hen:{n:'Laying Hen',d:'The foundation of any decent farm.'},
@@ -479,10 +480,10 @@ const I18N={
     sessionEnded:'Session terminée',sessionBody:'Les 10 minutes sont écoulées. Lie un wallet <strong>$FRANC</strong> pour jouer sans limite.',
     progressSaved:'Ta progression est sauvegardée.',connectWallet:'🪙 Connecter mon wallet',backHome:'Retour à l\'accueil',
     foxTitle:'🚨 FERME EN DANGER 🚨',foxCallHunter:'APPELLE LE CHASSEUR !',
-    foxBtnPay:'🔫 Appeler le chasseur (10 000 🥚)',foxBtnSub:'Payer 10 000 🥚 · ou perte 50% si < 10k',
+    foxBtnPay:'🔫 Appeler le chasseur (10 000 🥚)',foxBtnSub:'🏃 Les laisser se servir (−50% 🥚)',
     foxAttack:'Une horde de renards a attaqué ta ferme pendant ton absence ! Toute production est à l\'arrêt.<br><br><strong>Appelle le chasseur pour 10 000 œufs</strong> et récupère ta ferme.',
     foxAttackPoor:'Une horde de renards a attaqué ta ferme ! Tu n\'as pas assez d\'œufs pour le chasseur.<br><br><strong>Tu perds 50% de ta cagnotte...</strong>',
-    foxSaved:'Ferme sauvée !',foxFled:'Les renards ont fui !',
+    foxSaved:'Ferme sauvée !',foxFled:'Les renards ont fui !',foxFeast:'Les renards se sont régalés',
     prod:{
       chick:{n:'Poussin curieux',d:'Pas grand-chose, mais c\'est un début.'},
       hen:{n:'Poule pondeuse',d:'La base de toute ferme digne de ce nom.'},
@@ -622,7 +623,7 @@ async function preload(){
   checks.push(checkP('coq_meditation','coq_meditation.png'));
   checks.push(checkP('chasseur','chasseur.png'));
   checks.push(checkP('renards','renards.png'));
-  checks.push(checkP('besace','besace.png'),checkP('besaceB','Besace.png'));
+  checks.push(checkP('besace','besace.png'));
   checks.push(checkP('gants_caoutchouc','gants_caoutchouc.png'), checkP('gants_or','gants_or.png'));
   checks.push(checkP('botte_caoutchouc','botte_caoutchouc.png'), checkP('botte_or','botte_or.png'));
   // Also check upgrade PNGs
@@ -672,7 +673,8 @@ function calcPlumes(){return ST.te<1e9?0:Math.floor(Math.sqrt(ST.te/1e9));}
 
 // ============ SAVE/LOAD ============
 function save(){
-  try{ST.lst=Date.now();localStorage.setItem(KEY,JSON.stringify(ST));flashSave(t('saved'));}catch(e){}
+  // lst = last moment the production was counted (not "now": the app may be in the background)
+  try{ST.lst=_lt2;localStorage.setItem(KEY,JSON.stringify(ST));flashSave(t('saved'));}catch(e){}
 }
 function load(){
   try{
@@ -835,8 +837,11 @@ function startTrial(){
   _trialInterval=setInterval(updateTrial,1000);
   updateTrial();
 }
+// true while the app is in the background and the time was already counted
+let _trialCounted=false;
+function _hiddenTrial(){if(!document.hidden){_trialCounted=false;return false;}if(_trialCounted)return true;_trialCounted=true;return false;}
 function updateTrial(){
-  if(isUnlimited)return;
+  if(isUnlimited||document.hidden)return;
   const elapsed=(Date.now()-_trialStart)/1000;
   const rem=Math.max(0,CFG.trial-ST.trial-elapsed);
   const m=Math.floor(rem/60),s=Math.floor(rem%60);
@@ -851,7 +856,7 @@ function endTrial(){
   document.getElementById('trialEndModal').classList.add('vis');
 }
 function persistTrial(){
-  if(isUnlimited)return;
+  if(isUnlimited||_hiddenTrial())return;
   ST.trial=Math.min(CFG.trial,ST.trial+(Date.now()-_trialStart)/1000);
   _trialStart=Date.now();
 }
@@ -904,7 +909,7 @@ function buyUpg(u){
     if(btn)btn.innerHTML=`<img src="${CFG.ap}coq_meditation.png" alt="Coq méditation">`;
   }
   // Music apaisante swap
-  if(u.id==='p2')switchMusic('ferme apaisante.mp3');
+  if(u.id==='p2')switchMusic('Ferme%20apaisante.mp3');
   showUpgAnim(u.id);
   checkAch();renderAll();renderBesaceAndFloatUpg();save();
   showToast({ico:'✅',ttl:t('upgradeBought'),name:uName(u.id)});
@@ -948,8 +953,8 @@ function checkFoxAttack(){
 }
 let _foxActive=false;
 function showFoxAlarm(){
-  _foxActive=true;
-  localStorage.removeItem(FOX_KEY);
+  _foxActive=true;ST.fox=1;   // kept in the save until the player has chosen
+  localStorage.removeItem(FOX_KEY);save();
   const hasCash=ST.eggs>=10000;
   const msg=hasCash?t('foxAttack'):t('foxAttackPoor');
   document.getElementById('foxMsg').innerHTML=msg;
@@ -958,8 +963,18 @@ function showFoxAlarm(){
   huntBtn.style.opacity=hasCash?'1':'0.4';
   document.getElementById('foxModal').classList.add('vis');
 }
+// No hunter: the foxes take half of the eggs
+function letFoxesFeast(){
+  if(!_foxActive)return;
+  const lost=ST.eggs*.5;
+  ST.eggs-=lost;ST.fox=0;_foxActive=false;
+  document.getElementById('foxModal').classList.remove('vis');
+  renderAll();save();
+  showToast({ico:'🦊',ttl:t('foxFeast'),name:'−'+fmt(lost)+' 🥚'});
+}
 function callHunter(){
-  ST.eggs-=10000;
+  if(ST.eggs<10000)return;
+  ST.eggs-=10000;ST.fox=0;save();
   document.getElementById('foxModal').classList.remove('vis');
   startHunterAnim();
 }
@@ -1692,7 +1707,7 @@ function buyFloatUpg(u,el){
     const btn=document.getElementById('coqBtn');
     if(btn)btn.innerHTML=`<img src="${CFG.ap}coq_meditation.png" alt="Coq méditation">`;
   }
-  if(u.id==='p2')switchMusic('ferme apaisante.mp3');
+  if(u.id==='p2')switchMusic('Ferme%20apaisante.mp3');
   showUpgAnim(u.id);
   checkAch();renderAll();save();showToast({ico:'✅',ttl:t('upgradeBought2'),name:uName(u.id)});
 }
@@ -1730,7 +1745,7 @@ function renderProd(){
     div.className='item'+(aff?' avail':' locked');
     const eps=p.eps*ST.pm[p.id]*ST.gm*plBonus()*achBonus();
     let icoH=PNG[p.id]?`<img src="${CFG.ap}${p.sp.png}" alt="">`:(p.icon||p.ico||'?');
-    div.innerHTML=`<div class="iico">${icoH}</div><div class="ibody"><div class="iname">${pName(p.id)}</div><div class="idet">${pDesc(p.id)} · <b>${fS(eps)}</b>/sec ${LANG==='fr'?'chacun':'each'}</div></div><div class="irt"><div class="icst">${aff?'<span class="gegg">🥚</span>'+fS(cost):fS(cost)}</div><div class="iown">×${ST.pr[p.id]}</div></div>`;
+    div.innerHTML=`<div class="iico">${icoH}</div><div class="ibody"><div class="iname">${pName(p.id)}</div><div class="idet">${pDesc(p.id)} · <b>${eps>0&&eps<10?+eps.toFixed(1):fS(eps)}</b>/sec ${LANG==='fr'?'chacun':'each'}</div></div><div class="irt"><div class="icst">${aff?'<span class="gegg">🥚</span>'+fS(cost):fS(cost)}</div><div class="iown">×${ST.pr[p.id]}</div></div>`;
     div.onclick=()=>buyProd(p);panel.appendChild(div);
   });
 }
@@ -1887,6 +1902,7 @@ document.addEventListener('touchend',e=>{const n=Date.now();if(n-_lt<=300)e.prev
 
 // MODALS
 document.getElementById('huntBtn').onclick=callHunter;
+document.getElementById('fleeBtn').onclick=letFoxesFeast;
 
 document.getElementById('resetBtn').onclick=()=>document.getElementById('resetModal').classList.add('vis');
 document.getElementById('cancelReset').onclick=()=>document.getElementById('resetModal').classList.remove('vis');
@@ -1895,7 +1911,7 @@ document.getElementById('confirmReset').onclick=()=>{
   // Full state reset in memory too
   ST.eggs=0;ST.te=0;ST.le=0;ST.cl=0;ST.cv=1;ST.gm=1;
   PROD.forEach(p=>{ST.pr[p.id]=0;ST.pm[p.id]=1;});
-  ST.up=[];ST.ach=[];ST.ps=0;ST.pl=0;ST.trial=0;ST.gameClock=0;
+  ST.up=[];ST.ach=[];ST.ps=0;ST.pl=0;ST.fox=0;ST.gameClock=0;   // the trial time already used is kept
   document.getElementById('resetModal').classList.remove('vis');
   _prodDirty=true;_lastProdKey='';_lastSceneIdx=-1;
   renderAll();save();
@@ -1910,11 +1926,14 @@ document.getElementById('goHome').onclick=()=>{location.href=CFG.home;};
 // NOTE: egg production uses real wall-clock seconds (Date.now())
 let _lt2=Date.now();
 function tick(){
+  if(document.hidden)return;            // counted when the player comes back
   const now=Date.now();
-  let dt=(now-_lt2)/1000;_lt2=now;
+  let dt=(now-_lt2)/1000;
+  if(dt>=30&&_gameStarted){comeBack();dt=0;}
+  _lt2=now;
   // Cap dt to prevent burst production after browser throttling
-  if(dt>0.5)dt=0.5;
-  if(_gameStarted){
+  if(dt>0.5)dt=0.5+(dt-0.5)*.5;         // short pause: 50% like the offline gains
+  if(_gameStarted&&!_foxActive){
     const gain=tEps()*dt;
     if(gain>0){ST.eggs+=gain;ST.te+=gain;}
     ST.gameClock+=dt;
@@ -1922,6 +1941,13 @@ function tick(){
   updateEggs(dt);
   drawRain();
   renderTop();
+}
+
+// Back after the app was in the background: same rules as reopening the game
+function comeBack(){
+  if(_foxActive)return;
+  ST.lst=_lt2;
+  if(checkFoxAttack())showFoxAlarm();else applyOffline();
 }
 
 let _slowTick=0;
@@ -1939,12 +1965,12 @@ function startGame(isNew){
     localStorage.removeItem(KEY);
     ST.eggs=0;ST.te=0;ST.le=0;ST.cl=0;ST.cv=1;ST.gm=1;
     PROD.forEach(p=>{ST.pr[p.id]=0;ST.pm[p.id]=1;});
-    ST.up=[];ST.ach=[];ST.ps=0;ST.pl=0;ST.trial=0;ST.gameClock=0;
+    ST.up=[];ST.ach=[];ST.ps=0;ST.pl=0;ST.fox=0;ST.gameClock=0;   // the trial time already used is kept
     localStorage.removeItem(FOX_KEY);
     _prodDirty=true;_lastProdKey='';_lastSceneIdx=-1;
   }else{
     // Resume: apply offline gains / fox check
-    if(checkFoxAttack()){showFoxAlarm();}else{applyOffline();}
+    if(ST.fox||checkFoxAttack()){showFoxAlarm();}else{applyOffline();}
   }
   if(!isUnlimited&&ST.trial>=CFG.trial){
     document.getElementById('coqBtn').disabled=true;
@@ -1985,7 +2011,18 @@ async function init(){
 
 window.addEventListener('beforeunload',()=>{if(_gameStarted){persistTrial();save();setFoxChance();}});
 window.addEventListener('pagehide',()=>{if(_gameStarted){persistTrial();save();setFoxChance();}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&_gameStarted){persistTrial();save();}});
+document.addEventListener('visibilitychange',()=>{
+  if(!_gameStarted)return;
+  if(document.hidden){
+    persistTrial();save();
+    if(_bgMusic)_bgMusic.pause();
+    if(_rainSound)_rainSound.pause();
+  }else{
+    _trialStart=Date.now();             // the trial does not run in the background
+    if(_bgMusic)_bgMusic.play().catch(()=>{});
+    tick();
+  }
+});
 init();
 </script>
 
