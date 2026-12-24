@@ -142,8 +142,10 @@ On session close, there is a **1-in-3 chance** of flagging a fox attack for the 
 
 If you return after **8+ hours offline** and the flag is set:
 
-- **If you have ≥ 10 000 eggs** — you can pay the hunter to save your farm. Production resumes normally.
-- **If you have < 10 000 eggs** — you lose 50% of your egg stash automatically.
+- **Call the hunter** (10 000 eggs) — the farm is saved and production resumes normally.
+- **Let them feast** — you lose 50% of your egg stash (the only choice below 10 000 eggs).
+
+Production stays halted until you choose.
 
 The fox attack modal blocks all input until resolved.
 
@@ -173,7 +175,7 @@ Rain intensity follows a custom curve: **15% ramp-up → 65% sustained peak → 
 
 ### Music
 
-The default background track is `ferme.mp3`. When the player purchases the **Soothing Music** upgrade, it swaps to `ferme apaisante.mp3` seamlessly.
+The default background track is `ferme.mp3`. When the player purchases the **Soothing Music** upgrade, it swaps to `Ferme apaisante.mp3` seamlessly.
 
 ### Cloud behavior
 
@@ -206,9 +208,9 @@ On **Resume**, offline production is credited at **50% efficiency** for the time
 | Mode | Session limit | How to activate |
 |---|---|---|
 | Trial | 10 minutes | Default |
-| Holder 🪙 | Unlimited | URL param `?mode=unlimited` or connected wallet |
+| Holder 🪙 | Unlimited | Connected wallet holding $FRANC (checked by the home screen) |
 
-When the trial ends, a modal prompts wallet connection. Progress is preserved in localStorage regardless.
+When the trial ends, a modal prompts wallet connection. Progress is preserved in localStorage regardless. The trial time is only counted while the game is on screen, and a **New game** does not reset it.
 
 ---
 
