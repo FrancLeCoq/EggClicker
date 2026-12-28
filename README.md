@@ -1,259 +1,136 @@
-# 🥚 Egg Clicker — Francis the Rooster Farm
+# 🥚 Egg Clicker 3D — Francis the Rooster's Farm
 
-A single-file incremental/idle clicker game built in vanilla HTML, CSS and JavaScript. No build step, no dependencies — open `game.html` and play.
+An incremental clicker set on a floating island, in real-time 3D. Tap Francis, grow the farm, and keep it standing when the sky turns black.
 
----
-
-## Overview
-
-Egg Clicker is a French-rooster-themed idle clicker where you tap Francis Le Coq to collect eggs, reinvest into a growing farm empire, unlock upgrades, earn trophies, and prestige to climb further. The game evolves through 9 named stages, a living day/night sky, weather events, and blockchain-flavored end-game content.
+Vanilla HTML, CSS and JavaScript: no build step, no server, no model files. Every character, building and cloud is sculpted in code at start-up, and every sound effect is synthesised. Open `index.html` through any web server, or play on GitHub Pages.
 
 ---
 
-## How to Play
+## How to play
 
-The game opens on a **start screen** with:
+The **home screen** shows your own farm, live, exactly as you left it. It has *Play / Resume*, *New game* (with a confirmation), *Connect wallet* (🔒 / 🔓) and the 🇫🇷 / 🇬🇧 switch.
 
-- **Resume game** — loads your local save and credits offline production
-- **New game** — wipes the save and starts fresh (asks for confirmation)
-- **Connect wallet** — opens the wallet-connect page; the icon shows a **closed padlock 🔒** when no wallet is linked and an **open padlock 🔓** when connected (Holder mode)
-- **Language flags** 🇫🇷 / 🇬🇧 — choose French or English; the choice is remembered
+1. **Tap Francis** to lay eggs. Tapping fast raises the **combo** up to ×5 and fills the **fever** gauge.
+2. **Fever** (10 s): clicks ×3, production ×2, more golden eggs, and Francis turns to gold.
+3. **Buy farm items**: they lay eggs on their own and appear on the island.
+4. **Cock-a-doodle-doo**: when the megaphone is charged, the shock wave gives production ×3, hits every threat at once and takes 3 hits off every repair.
+5. **Watch the sky**: storms damage buildings, and a damaged building stops producing until you tap it back into shape.
+6. **Prestige** from 1 B eggs: start over with Golden Feathers, +2 % each, forever.
 
-Once in game:
-
-1. **Click Francis** (the rooster) to collect eggs manually.
-2. **Buy Farm items** in the Farm tab to produce eggs automatically every second.
-3. **Buy Upgrades** when they become available (green egg 🥚 icon = affordable) to multiply production.
-4. **Earn Trophies** by hitting milestones — each one gives +1% global production bonus.
-5. **Prestige** once you reach 1 B eggs lifetime — trade your run for Golden Feathers that give +2% permanent bonus per feather.
-
-**Tabs:**
-
-| Tab | Content |
+| Control | Action |
 |---|---|
-| Farm | All 10 producers — grayed if unaffordable |
-| Upgrades | All 17 upgrades — grayed if locked or unaffordable |
-| Trophies | 15 achievements + bonus tracker |
-| Stats | Full session statistics |
+| Tap / click | Francis, buildings, clouds, foxes, moles, hens, falling crates… |
+| Drag | Turn around the island |
+| Pinch / wheel | Zoom |
+| Keyboard | Space or Enter taps Francis, C crows |
 
 ---
 
-## Farm — Producers
+## Weather
 
-All 10 producers are visible from the start. A green egg icon appears next to the price when you can afford one.
+A weather front comes round every one to two minutes; the chip at the top left shows the next one and its countdown. In a new game the first two are always rain, then a thunderstorm.
 
-| # | Name | Base cost | Eggs/sec |
-|---|---|---|---|
-| 1 | Curious Chick | 15 | 0.1 |
-| 2 | Laying Hen | 100 | 1 |
-| 3 | Chicken Coop | 1 000 | 5 |
-| 4 | Farm Cooperative | 10 000 | 25 |
-| 5 | Automated Farm | 100 000 | 100 |
-| 6 | Egg Factory | 1 000 000 | 500 |
-| 7 | Genetic Lab | 10 000 000 | 1 000 |
-| 8 | Orbital Station | 100 000 000 | 10 000 |
-| 9 | $FRANC Dimension | 1 000 000 000 | 100 000 |
-| 10 | Rooster Paradox | 100 000 000 000 | 1 000 000 |
+| Weather | Effect |
+|---|---|
+| 🌧️ Rain | Coops and cooperatives ×2, Francis opens his umbrella |
+| ⛈️ Thunderstorm | Automated farms, factories and labs ×2, but **lightning strikes buildings** |
+| 🌪️ Tornado | Wrecks buildings on its path: tap it until it dissolves |
+| 🧊 Hail | Big hailstones fall on the farm: break them in the air |
+| ❄️ Snow | Clicks ×2 |
+| 🌫️ Fog | Golden eggs 3× more frequent |
+| 🔥 Heatwave | Chicks and hens ×3 |
+| 🌈 Rainbow | All production ×2, often after a storm |
+| 🌌 Aurora | Labs, stations, $FRANC and paradoxes ×2 (at night) |
 
-Each subsequent purchase of the same producer increases its cost by ×1.15.
+### Lightning and repairs
 
----
-
-## Upgrades
-
-Upgrades are hidden until their requirement is met, then appear in the list grayed until affordable, then highlighted in green when ready to buy. A floating upgrade icon also appears in the center of the playfield.
-
-### Click multipliers
-
-| Name | Cost | Effect | Requirement |
-|---|---|---|---|
-| Storage Satchel | 10 | Unlocks upgrade system | — |
-| Farmer Gloves | 100 | Click ×2 | 10 clicks |
-| Rubber Boots | 1 000 | Click ×2 | 5 Laying Hens |
-| Golden Gloves | 50 000 | Click ×3 | 10 Chicken Coops |
-| Golden Boots | 5 000 000 | Click ×4 | 25 Farm Cooperatives |
-| Rooster Meditation | 500 000 000 | Click ×5 | 25 Egg Factories |
-
-### Producer multipliers
-
-| Name | Cost | Effect | Requirement |
-|---|---|---|---|
-| Premium Organic Grain | 500 | Curious Chick ×2 | 10 Curious Chicks |
-| Soothing Music | 5 000 | Laying Hen ×2 | 10 Laying Hens |
-| Comfortable Nests | 25 000 | Chicken Coop ×2 | 10 Chicken Coops |
-| Cooperative Charter | 250 000 | Farm Cooperative ×2 | 10 Farm Cooperatives |
-| Laying AI | 3 000 000 | Automated Farm ×2 | 10 Automated Farms |
-| Ultra-Conductor Belt | 30 000 000 | Egg Factory ×2 | 10 Egg Factories |
-| CRISPR-CockaDoodle | 400 000 000 | Genetic Lab ×2 | 10 Genetic Labs |
-| Orbital Thrusters | 6 000 000 000 | Orbital Station ×2 | 10 Orbital Stations |
-| Golden Smart Contracts 💎 | 100 000 000 000 | $FRANC Dimension ×2 | 10 $FRANC Dimensions |
-
-### Global multipliers
-
-| Name | Cost | Effect | Requirement |
-|---|---|---|---|
-| Celestial Layers ☀️🌙 | 10 000 000 000 | Global ×1.75 | 25 Chicken Coops |
-| Golden Rooster Trophy 🏆 | 20 000 000 000 | Global ×2 | 50 Automated Farms |
-
-**Purchase animations** — key upgrades trigger a full-screen splash animation (grain swirl, chain shake, diamond rain for Golden Smart Contracts, etc.).
+- An angry cloud gathers above its target for a few seconds: **tap it enough times to disperse it** before it strikes.
+- A building that is hit smokes, burns and produces **nothing**. The 🔨 bubble shows how many taps are left. Tap the bubble or the building.
+- Once repaired it pays a bonus and is **shielded for 90 s**.
+- Francis can be struck too: he is *supercharged*, clicks ×10 for a few seconds.
+- Damage is saved with the game. After more than 10 minutes away, the farm has been repaired for you.
+- Lab upgrades help: lightning rod, toolbox, storm insurance, worker chicks.
 
 ---
 
-## Trophies
+## Surprises
 
-15 achievements — each unlocked trophy grants **+1% global production**. Unlocking a trophy triggers a large pulsing emoji display for 5 seconds.
+Golden hen · mole invasion · egg thief · UFO that abducts the cow · $FRANC Airlines crate (pick one gift out of three) · giant egg to crack (chick-Rex, phoenix or chicks) · star shower at night · **Baron Foxley** (*Baron Goupil* in French) and his bomber balloon.
 
-| Icon | Name | Condition |
+**Fox raid** — each time the game is closed there is a 1-in-3 chance of flagging a raid. If you come back after 8 hours or more, production is halted until you choose: defend the farm yourself, call the hunter (10,000 eggs), or let them feast (−50 % of your eggs).
+
+---
+
+## Farm
+
+Each purchase raises the price by ×1.15. Reaching **10, 25, 50, 100 and 200** of an item doubles its production each time.
+
+| Item | Base cost | Eggs/s |
 |---|---|---|
-| 🥚 | First Egg | 1 click |
-| ✋ | Hundred Cock-a-doodles | 100 clicks |
-| 💪 | Iron Finger | 1 000 clicks |
-| 🌾 | First Farm Purchase | 1 farm item |
-| 🏡 | Small Hamlet | 10 farm items |
-| 💰 | Farm Tycoon | 100 farm items |
-| 🏰 | Farm Empire | 1 000 farm items |
-| 🥬 | A Thousand Eggs | 1 000 eggs lifetime |
-| 🌽 | Million Eggs | 1 000 000 eggs lifetime |
-| 🌟 | Billion Eggs | 1 000 000 000 eggs lifetime |
-| 🧺 | Farm Collector | 1 of every farm item |
-| 🛒 | Upgrader | 5 upgrades purchased |
-| ✨ | All Upgrades | All upgrades purchased |
-| 🪶 | First Prestige | 1 prestige |
-| 👑 | The Legendary Rooster | 10 prestiges |
+| Curious Chick | 15 | 0.1 |
+| Laying Hen | 100 | 1 |
+| Chicken Coop | 1,000 | 5 |
+| Farm Cooperative | 10,000 | 25 |
+| Automated Farm | 100,000 | 100 |
+| Egg Factory | 1 M | 500 |
+| Genetic Lab | 10 M | 1,000 |
+| Orbital Station | 100 M | 10,000 |
+| $FRANC Dimension | 1 B | 100,000 |
+| Rooster Paradox | 100 B | 1 M |
+
+- **Lab** — 27 upgrades: the 17 from the first version, 3 beaks that add a share of production to each click, and 7 tools for storms and surprises.
+- **Quests** — three at a time, always renewed, with **31 trophies** at +1 % production each.
+- **Francis** — 10 costumes to unlock, each with its own perk.
+- **Stages** — the island changes over 9 stages, from *First Cock-a-doodle* to the *$FRANC Multiverse*.
+- One game day lasts 10 real minutes. At night Francis dozes off if you leave him alone.
 
 ---
 
-## Prestige System
+## Saving
 
-Once you have accumulated **1 billion eggs lifetime**, the Prestige button activates.
+Local only (`localStorage`), every 12 s, on each purchase and when the page is hidden or closed. Offline production is credited at 50 %, up to 8 hours.
 
-- Converts your run into **Golden Feathers** (formula: `floor(√(lifetime_eggs / 1B))`)
-- Resets: eggs, buildings, upgrades, clicks — everything except feathers and trophies
-- Each feather gives a **permanent +2% global multiplier**
-- Feathers stack across all prestiges
+**Saves from the first version carry over**: the key is still `francEC_v4`, with extra fields.
 
-The prestige card in the Upgrades tab shows current feathers, current bonus, projected bonus after next prestige, and the egg threshold for the next feather.
-
----
-
-## Events — Fox Attack
-
-On session close, there is a **1-in-3 chance** of flagging a fox attack for the next session.
-
-If you return after **8+ hours offline** and the flag is set:
-
-- **Call the hunter** (10 000 eggs) — the farm is saved and production resumes normally.
-- **Let them feast** — you lose 50% of your egg stash (the only choice below 10 000 eggs).
-
-Production stays halted until you choose.
-
-The fox attack modal blocks all input until resolved.
-
----
-
-## Day / Night & Weather
-
-Time flows from the game clock (real wall-clock seconds, accumulated in `ST.gameClock`). One full game day = **24 real minutes**.
-
-### Celestial cycle
-
-| Time | Sky |
+| Key | Content |
 |---|---|
-| 06:00 – 20:00 | Daytime — sun visible, blue sky |
-| 20:00 – 06:00 | Night — moon visible, dark sky |
-
-### Weather events
-
-| Event | Game time | Effect |
-|---|---|---|
-| 🌧️ Rain | 15:00–16:00 and 03:00–04:00 | Rain layer fades in fast, stays dense, fades out slowly. Screen darkens. |
-| 🌫️ Fog | 08:00–09:00 and 20:00–21:00 | Gray veil covers the full screen (playfield + UI). |
-
-Rain intensity follows a custom curve: **15% ramp-up → 65% sustained peak → 20% slow fadeout**.
-
-**Rain sound** (`rain.mp3`) fades in and out with the rain intensity — volume tracks the visual layer smoothly.
-
-### Music
-
-The default background track is `ferme.mp3`. When the player purchases the **Soothing Music** upgrade, it swaps to `Ferme apaisante.mp3` seamlessly.
-
-### Cloud behavior
-
-- **Normal weather**: 3 cloud slots, slow drift (40–65s per pass)
-- **Rain / Fog**: 12 cloud slots, mass deployment at weather start, auto-relaunch on exit, slow dark clouds (35–60s per pass), continuous — no gap
+| `francEC_v4` | The game |
+| `francCoqLang` | Language |
+| `francFoxChance` | Fox raid flag |
+| `ec_gfx`, `ec_sfx`, `ec_mus` | Graphics, sound effects and music settings |
+| `flc_*` | Wallet status, written by the home screen |
 
 ---
 
-## Saving (Local Only)
+## Trial and holder modes
 
-The game uses **local save only** — there is no cloud sync and no Supabase communication for game data.
-
-| Trigger | Local save |
-|---|---|
-| Auto (timer) | Every **15 seconds** (only once a game has started) |
-| Purchase / prestige | Immediate |
-| Tab hidden / app backgrounded | Immediate |
-| Page unload | Immediate |
-
-**Local save** uses `localStorage` (key: `francCoq`). Language preference is stored separately (`francCoqLang`), and the fox-attack flag in its own key.
-
-On **Resume**, offline production is credited at **50% efficiency** for the time away (capped at 8h). A **New game** wipes all local save data and starts fresh.
-
-> **Note:** Cloud save/load (previously two Supabase Edge Function calls, `game-save` and `game-load`) has been fully removed. The only external dependency that remains is the wallet-connect page and $FRANC holder detection.
-
----
-
-## Trial vs Holder Mode
-
-| Mode | Session limit | How to activate |
+| Mode | Limit | How |
 |---|---|---|
 | Trial | 10 minutes | Default |
-| Holder 🪙 | Unlimited | Connected wallet holding $FRANC (checked by the home screen) |
+| Holder 🪙 | None | A connected wallet holding $FRANC, checked by the home screen |
 
-When the trial ends, a modal prompts wallet connection. Progress is preserved in localStorage regardless. The trial time is only counted while the game is on screen, and a **New game** does not reset it.
-
----
-
-## Configuration
-
-All runtime constants live in the `CFG` object at the top of the `<script>`:
-
-```js
-const CFG = {
-  wallet: 'https://franclecoq.github.io/Wallet/connect-wallet.html', // wallet connect URL
-  home:   './index.html',          // back-to-home URL
-  trial:  600,                     // trial duration in seconds (10 min)
-  ap:     'assets/'                // assets folder path
-};
-```
+Trial time only runs while the game is on screen, and a new game does not reset it. Progress is always kept.
 
 ---
 
-## Assets
+## Files
 
-All assets are loaded with graceful fallback — if a PNG is missing, the game substitutes a CSS-drawn shape or emoji. No asset is strictly required for the game to run.
+| File | Role |
+|---|---|
+| `index.html`, `js/home.js` | Home screen, wallet and holder check, live farm |
+| `game.html`, `style.css` | Game page and interface |
+| `js/core.js` | Maths helpers and the sculpting tool (`Geo`) |
+| `js/gfx.js` | Renderer: light, shadows, bloom, adaptive quality, particles |
+| `js/francis.js` | The rooster: model, animations, costumes |
+| `js/world.js`, `js/buildings.js`, `js/critters.js` | Island and sky, buildings, animals and visitors |
+| `js/weather.js`, `js/events.js` | Weather fronts and surprises |
+| `js/game.js` | Economy, save, quests, trophies (`CFG` at the top) |
+| `js/ui.js`, `js/icons.js`, `js/i18n.js`, `js/audio.js` | Interface, icons, FR/EN texts, sounds |
+| `js/main.js` | Camera, input, main loop, start-up |
+| `lib/`, `fonts/` | Subset of three.js, Lilita One and Outfit, with their licences |
+| `v1/game.html` | The original 2D game, opened automatically when a device has no WebGL |
 
----
-
-## Languages (FR / EN)
-
-The game is fully bilingual. All text — producers, upgrades, trophies, stages, UI labels, modals, toasts, and fox events — is stored in an `I18N` dictionary with `en` and `fr` entries. A `t(key)` helper plus `pName/pDesc/uName/aName/aDesc/stageName/prodReqName` helpers pull the right language at render time.
-
-- Switching language re-renders everything instantly, no reload needed.
-- The choice persists in `localStorage` (`francCoqLang`).
-- To add a new language, add a third key to `I18N` with the same structure.
-
----
-
-## Technical Notes
-
-- **Single file** — no bundler, no framework, no external CDN
-- **Egg production** uses `Date.now()` delta (`dt`), capped at 0.5s per tick to prevent browser-throttle bursts
-- **Tick rate**: ~100ms (via `setInterval`)
-- **Slow loop**: every 800ms — renders producer/upgrade lists, checks achievements, refreshes floating upgrade
-- **Sprites** rendered as absolutely-positioned `<img>` elements over the playfield canvas area; positions defined per-producer in `PROD[].sp`
-- **Number formatting**: k / M / B / T / exponential
-- **Locale**: English (`en-US`)
+After editing a script or the stylesheet, bump its `?v=` number in `index.html` and `game.html`.
 
 ## LICENCE
 © 2026 [$FRANC by FRANCIS LE COQ]. Tous droits réservés.
