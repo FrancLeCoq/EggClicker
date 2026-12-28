@@ -3,293 +3,89 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#0d0520">
-<title>Egg Clicker — Le Coq Francis</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka+One&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2f7bd0">
+<title>Egg Clicker 3D — Le Coq Francis</title>
+<link rel="preload" href="fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+<script defer src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body {
-    background: linear-gradient(160deg, #0d0520, #1a0840);
-    font-family: 'Fredoka One', cursive;
-    min-height: 100vh;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    overflow-x: hidden;
-  }
-
-  .sparkle {
-    position: fixed;
-    width: 3px;
-    height: 3px;
-    background: #FFD700;
-    border-radius: 50%;
-    box-shadow: 0 0 8px #FFD700;
-    pointer-events: none;
-    animation: twinkle 3s infinite;
-    opacity: 0;
-  }
-  @keyframes twinkle {
-    0%, 100% { opacity: 0; transform: scale(0.5); }
-    50% { opacity: 0.8; transform: scale(1); }
-  }
-
-  .card {
-    width: 100%;
-    max-width: 360px;
-    background: linear-gradient(145deg, rgba(13,5,32,0.98), rgba(30,10,65,0.98));
-    border: 2px solid rgba(180,100,255,0.35);
-    border-radius: 24px;
-    padding: 28px 22px;
-    box-shadow: 0 0 60px rgba(120,40,200,0.4);
-    position: relative;
-    z-index: 1;
-  }
-
-  .header { text-align: center; margin-bottom: 22px; }
-  .header .logo {
-    font-size: 64px;
-    margin-bottom: 6px;
-    filter: drop-shadow(0 0 12px rgba(255,215,0,0.6));
-    animation: bob 2.5s ease-in-out infinite;
-  }
-  @keyframes bob {
-    0%, 100% { transform: translateY(0) rotate(-2deg); }
-    50% { transform: translateY(-5px) rotate(2deg); }
-  }
-  .header h1 {
-    font-family: 'Bangers', cursive;
-    font-size: 32px;
-    color: #FFD700;
-    letter-spacing: 3px;
-    text-shadow: 0 0 20px #FFD700, 0 0 40px rgba(255,215,0,0.4);
-    margin-bottom: 6px;
-    line-height: 1;
-  }
-  .header .sub {
-    font-size: 12px;
-    color: #c9aaee;
-    line-height: 1.7;
-    letter-spacing: 1px;
-  }
-  .header .sub b { color: #FFD700; }
-
-  .btn {
-    width: 100%;
-    padding: 18px;
-    border: none;
-    border-radius: 16px;
-    font-size: 22px;
-    font-family: 'Bangers', cursive;
-    letter-spacing: 3px;
-    cursor: pointer;
-    color: #fff;
-    margin-bottom: 12px;
-    touch-action: manipulation;
-    transition: all 0.15s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    position: relative;
-    overflow: hidden;
-  }
-  .btn:active { transform: scale(0.97); opacity: 0.9; }
-
-  /* RESUME (primary green) */
-  .btn-resume {
-    background: linear-gradient(135deg, #16a34a, #15803d);
-    box-shadow: 0 4px 20px rgba(22,163,74,0.5);
-    font-size: 24px;
-    padding: 20px;
-  }
-  .btn-resume::before {
-    content: '▶';
-    font-family: sans-serif;
-    font-size: 20px;
-    background: rgba(255,255,255,0.25);
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-left: 3px;
-  }
-
-  /* NEW GAME (purple) */
-  .btn-new {
-    background: linear-gradient(135deg, #7c3aed, #5b21b6);
-    box-shadow: 0 4px 20px rgba(124,58,237,0.45);
-    font-size: 20px;
-    padding: 16px;
-  }
-  .btn-new::before { content: '✨'; font-size: 18px; }
-
-  /* WALLET / UNLOCK */
-  .btn-unlock {
-    background: rgba(168,85,247,0.12);
-    border: 1.5px solid rgba(168,85,247,0.45);
-    box-shadow: none;
-    flex-direction: column;
-    gap: 4px;
-    padding: 14px;
-    color: #e9d5ff;
-  }
-  .btn-unlock-main {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 17px;
-    letter-spacing: 2px;
-  }
-  .lock-ico { font-size: 20px; line-height: 1; flex-shrink: 0; display: inline-flex; align-items: center; }
-  .btn-unlock-sub {
-    font-family: 'Fredoka One', cursive;
-    font-size: 11px;
-    letter-spacing: 1px;
-    opacity: 0.9;
-    text-transform: none;
-  }
-
-  .btn-holder {
-    background: linear-gradient(135deg, #4ade80, #16a34a);
-    color: #0d3320;
-    box-shadow: 0 4px 20px rgba(250,204,21,0.5);
-    text-shadow: 0 0 8px rgba(255,255,255,0.4);
-    flex-direction: column;
-    gap: 4px;
-    padding: 14px;
-  }
-  .btn-holder-sub {
-    font-family: 'Fredoka One', cursive;
-    font-size: 11px;
-    color: #4a2200;
-    margin-top: 2px;
-    letter-spacing: 1px;
-    text-transform: none;
-  }
-
-  /* LANGUAGE ROW */
-  .lang-row {
-    text-align: center;
-    margin: 14px 0 4px;
-  }
-  .lang-label {
-    font-family: 'Bangers', cursive;
-    font-size: 14px;
-    letter-spacing: 2px;
-    color: #c084fc;
-    margin-bottom: 8px;
-  }
-  .lang-flags { display: flex; gap: 12px; justify-content: center; }
-  .lang-flag {
-    font-size: 30px;
-    background: rgba(168,85,247,0.1);
-    border: 2px solid transparent;
-    border-radius: 12px;
-    padding: 5px 14px;
-    cursor: pointer;
-    transition: all 0.15s;
-    line-height: 1;
-  }
-  .lang-flag.sel { border-color: #FFD700; background: rgba(255,215,0,0.15); box-shadow: 0 0 12px rgba(255,215,0,0.3); }
-  .lang-flag:active { transform: scale(0.92); }
-
-  /* RULES */
-  .rules-card {
-    background: rgba(168,85,247,0.08);
-    border: 1.5px solid rgba(168,85,247,0.25);
-    border-radius: 16px;
-    padding: 14px 16px;
-    margin-top: 12px;
-  }
-  .rules-title {
-    font-family: 'Bangers', cursive;
-    font-size: 16px;
-    letter-spacing: 2px;
-    color: #c084fc;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .rules-title::before { content: '💎'; font-size: 16px; }
-  .rule {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 13px;
-    color: #c9aaee;
-    line-height: 1.5;
-    margin-bottom: 10px;
-  }
-  .rule:last-child { margin-bottom: 0; }
-  .rule-icon { font-size: 16px; flex-shrink: 0; line-height: 1.2; }
-  .rule b { color: #fff; font-weight: normal; font-family: 'Bangers', cursive; letter-spacing: 1.5px; font-size: 14px; }
-  .rule .accent { color: #FFD700; font-family: 'Bangers', cursive; letter-spacing: 1.5px; font-size: 15px; }
+@font-face{font-family:Lilita;src:url(fonts/lilita-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:linear-gradient(#2f7bd0,#8fd0ff 60%,#d8f0ff);font-family:Outfit,system-ui,sans-serif;color:#3a1d0c;user-select:none;-webkit-user-select:none;overflow:hidden}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #1c4f96;outline-offset:2px}
+#home{height:100%;display:flex;flex-direction:column}
+#stage{position:relative;flex:1 1 0;min-height:210px;overflow:hidden}
+#gc{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+.on #gc{opacity:1}
+h1{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 14px);text-align:center;font:400 clamp(42px,14.500vw,76px)/.86 Lilita,system-ui,sans-serif;color:#fff;pointer-events:none}
+h1 span{display:block;-webkit-text-stroke:12px #1b3f73;paint-order:stroke fill;filter:drop-shadow(0 6px 0 #12305c)}
+h1 span+span{color:#ffd02e;-webkit-text-stroke-color:#8a2f06;filter:drop-shadow(0 6px 0 #5a1d04);font-size:1.120em}
+.card{flex:none;position:relative;background:#fff5e1;border-top:6px solid #a8622c;box-shadow:0 -8px 26px #0004;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;justify-items:center}
+.card>*{width:100%;max-width:440px}
+.sub{text-align:center;font:400 17px/1.200 Lilita,system-ui,sans-serif;color:#6b4526;text-wrap:balance}
+.btn{min-height:54px;border-radius:17px;padding:10px 16px;font:400 21px/1.100 Lilita,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:9px;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #0003!important}
+.btn-resume{min-height:64px;font-size:26px;color:#0b2f05;background:linear-gradient(#83ea5f,#49b934);box-shadow:0 5px 0 #2b8a1e}
+.btn-new{background:linear-gradient(#ffdc5a,#ffad1a);box-shadow:0 5px 0 #b9680c}
+.btn-unlock,.btn-holder{flex-direction:column;gap:3px;background:#fff;box-shadow:0 4px 0 #e3b878;font-size:18px}
+.btn-holder{background:linear-gradient(#c9f7b4,#8fe37a);box-shadow:0 4px 0 #3c8a2c;color:#0b2f05}
+.btn-unlock-main{display:flex;align-items:center;gap:8px}.lock-ico{display:inline-flex}
+.btn-unlock-sub,.btn-holder-sub{font:500 14px/1.200 Outfit,system-ui,sans-serif;color:#6b4526}.btn-holder-sub{color:#1c4a10}
+.foot{display:flex;align-items:center;gap:14px}
+.rules{flex:1;font-size:13.500px;line-height:1.350;color:#6b4526}.rules b{color:#3a1d0c}.rules .accent{color:#a34405;font-weight:700}
+.lang-flags{display:flex;gap:7px}
+.lang-flag{font-size:25px;line-height:1;width:48px;height:44px;border-radius:13px;background:#ffe7bf}.lang-flag.sel{background:#fff;box-shadow:0 0 0 3px #ffb31f}
+#ask{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:18px;background:#0a1c3ab3}
+#ask>div{max-width:360px;background:#fff5e1;border:4px solid #fff;border-radius:26px;padding:22px 18px;text-align:center;box-shadow:0 8px 0 #7c4119;display:grid;gap:12px}
+#ask h2{font:400 26px/1.100 Lilita,system-ui,sans-serif}#ask p{line-height:1.400}#askYes{background:linear-gradient(#ff8a7c,#ee4338);box-shadow:0 4px 0 #9c1d15;color:#3a0703}
+@media (min-width:760px) and (min-height:561px){.card{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:460px;border:4px solid #fff;border-radius:28px;box-shadow:0 8px 0 #7c4119,0 20px 50px #0006;padding:20px}h1{font-size:92px;top:26px}h1 span{display:inline-block;margin:0 .1em}}
+@media (orientation:landscape) and (max-height:560px){#home{flex-direction:row}.card{width:min(48vw,430px);border-top:0;border-left:6px solid #a8622c;align-content:center;overflow:auto;gap:8px;padding:8px 14px}h1{font-size:44px}.btn{min-height:44px;font-size:18px;padding:6px 12px}.btn-resume{min-height:50px;font-size:22px}.sub{font-size:15px}}
+@media (max-height:640px) and (orientation:portrait){.sub{display:none}.card{gap:8px;padding-top:10px}.btn{min-height:46px}.btn-resume{min-height:54px}}
 </style>
 </head>
 <body>
-
-<div id="sparkleContainer"></div>
-
-<div class="card">
-  <div class="header">
-    <div class="logo">🐓</div>
-    <h1>EGG CLICKER</h1>
+<div id="home">
+  <div id="stage"><canvas id="gc" aria-hidden="true"></canvas><div id="pops" hidden></div><h1><span>EGG</span><span>CLICKER</span></h1></div>
+  <div class="card">
     <p class="sub" id="subText"></p>
-  </div>
-
-  <button class="btn btn-resume" id="resumeBtn" onclick="resumeGame()"><span id="resumeTxt">Resume game</span></button>
-
-  <button class="btn btn-new" id="newBtn" onclick="newGame()"><span id="newTxt">New game</span></button>
-
-  <button class="btn btn-unlock" id="unlockBtn" onclick="openWallet()">
-    <div class="btn-unlock-main"><span class="lock-ico" id="lockIco">🔒</span> <span id="unlockMain">Connect wallet</span></div>
-    <div class="btn-unlock-sub" id="walletStatus">Wallet not connected · checking…</div>
-  </button>
-
-  <div class="lang-row">
-    <div class="lang-label" id="langLabel">LANGUAGE</div>
-    <div class="lang-flags">
-      <button class="lang-flag" id="flagFR" title="Français" onclick="setLang('fr')">🇫🇷</button>
-      <button class="lang-flag" id="flagEN" title="English" onclick="setLang('en')">🇬🇧</button>
-    </div>
-  </div>
-
-  <div class="rules-card">
-    <div class="rules-title" id="rulesTitle">$FRANC RULES</div>
-    <div class="rule">
-      <div class="rule-icon">💜</div>
-      <div id="ruleTrial"></div>
-    </div>
-    <div class="rule">
-      <div class="rule-icon">💚</div>
-      <div id="ruleHolder"></div>
+    <button class="btn btn-resume" id="resumeBtn" onclick="resumeGame()"><span id="resumeTxt">Resume game</span></button>
+    <button class="btn btn-new" id="newBtn" onclick="newGame()"><span id="newTxt">New game</span></button>
+    <button class="btn btn-unlock" id="unlockBtn" onclick="openWallet()">
+      <div class="btn-unlock-main"><span class="lock-ico" id="lockIco">🔒</span> <span id="unlockMain">Connect wallet</span></div>
+      <div class="btn-unlock-sub" id="walletStatus">Wallet not connected · checking…</div>
+    </button>
+    <div class="foot">
+      <div class="rules"><div id="ruleTrial"></div><div id="ruleHolder"></div></div>
+      <div class="lang-flags" id="flags" role="group">
+        <button class="lang-flag" id="flagFR" title="Français" aria-label="Français" onclick="setLang('fr')">🇫🇷</button>
+        <button class="lang-flag" id="flagEN" title="English" aria-label="English" onclick="setLang('en')">🇬🇧</button>
+      </div>
     </div>
   </div>
 </div>
+<div id="ask" hidden><div role="dialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><p id="askB"></p><button class="btn btn-resume" id="askNo"></button><button class="btn" id="askYes"></button></div></div>
 
 <script>
 const BACKEND  = 'https://mubqtnqulpyehkgubhnh.supabase.co/functions/v1';
 const WALLET_URL = 'https://franclecoq.github.io/Wallet/connect-wallet.html';
 const GAME_URL = './game.html';
 
-const tg = window.Telegram?.WebApp;
+let tg = window.Telegram?.WebApp;   // relu au chargement : le script Telegram arrive en différé
 
 // ============ I18N ============
 let LANG = localStorage.getItem('francCoqLang') || 'en';
 const I18N = {
   en: {
-    sub: 'TAP THE ROOSTER · BUILD THE EMPIRE<br><b>$FRANC</b> HOLDERS PLAY UNLIMITED',
+    sub: 'Tap the rooster, build the empire, tame the storm!',
+    play: 'Play',
     resume: 'Resume game',
+    cancel: 'Keep my farm',
+    yes: 'Start over',
+    askTitle: 'New game?',
     newGame: 'New game',
     connectWallet: 'Connect wallet',
     langLabel: 'LANGUAGE',
@@ -307,8 +103,12 @@ const I18N = {
     unlockedStars: 'Unlocked via ⭐'
   },
   fr: {
-    sub: 'TAPE LE COQ · BÂTIS L\'EMPIRE<br>LES HOLDERS <b>$FRANC</b> JOUENT SANS LIMITE',
+    sub: 'Tape le coq, bâtis l\'empire, dompte la tempête !',
+    play: 'Jouer',
     resume: 'Reprendre la partie',
+    cancel: 'Garder ma ferme',
+    yes: 'Recommencer',
+    askTitle: 'Nouvelle partie ?',
     newGame: 'Nouvelle partie',
     connectWallet: 'Connecter le wallet',
     langLabel: 'LANGUE',
@@ -331,10 +131,15 @@ function t(k){ return I18N[LANG][k] !== undefined ? I18N[LANG][k] : I18N.en[k]; 
 function applyLang(){
   document.documentElement.lang = LANG;
   document.getElementById('subText').innerHTML = t('sub');
-  document.getElementById('resumeTxt').textContent = t('resume');
+  const saved = !!localStorage.getItem('francEC_v4');
+  document.getElementById('resumeTxt').textContent = t(saved ? 'resume' : 'play');
+  document.getElementById('newBtn').hidden = !saved;
+  document.getElementById('askT').textContent = t('askTitle');
+  document.getElementById('askB').textContent = t('newConfirm');
+  document.getElementById('askNo').textContent = t('cancel');
+  document.getElementById('askYes').textContent = t('yes');
   document.getElementById('newTxt').textContent = t('newGame');
-  document.getElementById('langLabel').textContent = t('langLabel');
-  document.getElementById('rulesTitle').textContent = t('rulesTitle');
+  document.getElementById('flags').setAttribute('aria-label', t('langLabel'));
   document.getElementById('ruleTrial').innerHTML = t('ruleTrial');
   document.getElementById('ruleHolder').innerHTML = t('ruleHolder');
   document.getElementById('flagFR').classList.toggle('sel', LANG === 'fr');
@@ -350,20 +155,6 @@ function setLang(l){
   LANG = l;
   localStorage.setItem('francCoqLang', l);
   applyLang();
-}
-
-// ============ SPARKLES ============
-function spawnSparkles() {
-  const c = document.getElementById('sparkleContainer');
-  for (let i = 0; i < 12; i++) {
-    const s = document.createElement('div');
-    s.className = 'sparkle';
-    s.style.left = Math.random() * 100 + 'vw';
-    s.style.top = Math.random() * 100 + 'vh';
-    s.style.animationDelay = (Math.random() * 3) + 's';
-    s.style.animationDuration = (2 + Math.random() * 3) + 's';
-    c.appendChild(s);
-  }
 }
 
 // ============ $FRANC HOLDER DETECTION ============
@@ -393,10 +184,10 @@ function renderHolder() {
   // Open padlock drawn as inline SVG (the 🔓 emoji renders unreliably in the Telegram webview)
   const openLock =
     '<svg width="22" height="25" viewBox="0 0 30 34" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">'+
-      '<path d="M8 15 V10 a7 7 0 0 1 13.5 -2.6" fill="none" stroke="#0d3320" stroke-width="3.2" stroke-linecap="round"/>'+
-      '<rect x="4" y="15" width="22" height="16" rx="3" fill="#0d3320"/>'+
-      '<circle cx="15" cy="22" r="2.6" fill="#4ade80"/>'+
-      '<rect x="13.7" y="22" width="2.6" height="5.5" rx="1.3" fill="#4ade80"/>'+
+      '<path d="M8 15 V10 a7 7 0 0 1 13.5 -2.6" fill="none" stroke="#0b2f05" stroke-width="3.2" stroke-linecap="round"/>'+
+      '<rect x="4" y="15" width="22" height="16" rx="3" fill="#0b2f05"/>'+
+      '<circle cx="15" cy="22" r="2.6" fill="#8df07a"/>'+
+      '<rect x="13.7" y="22" width="2.6" height="5.5" rx="1.3" fill="#8df07a"/>'+
     '</svg>';
   unlockBtn.innerHTML = `
     <div class="btn-unlock-main"><span class="lock-ico">${openLock}</span> ${t('holderMain')}</div>
@@ -466,9 +257,8 @@ function resumeGame() {
   window.location.href = gameUrl('');
 }
 function newGame() {
-  if (confirm(t('newConfirm'))) {
-    window.location.href = gameUrl('&new=1');
-  }
+  document.getElementById('ask').hidden = false;
+  document.getElementById('askNo').focus();
 }
 function openWallet() {
   if (tg?.initData) {
@@ -479,9 +269,11 @@ function openWallet() {
 }
 
 // ============ INIT ============
+applyLang();
+document.getElementById('askNo').onclick = () => { document.getElementById('ask').hidden = true; };
+document.getElementById('askYes').onclick = () => { window.location.href = gameUrl('&new=1'); };
 window.addEventListener('load', () => {
-  spawnSparkles();
-  applyLang();
+  tg = window.Telegram?.WebApp;
   if (tg) { tg.ready(); tg.expand(); }
   checkHolderStatus();
 });
@@ -490,5 +282,13 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden) checkHolderStatus();
 });
 </script>
+<script defer src="lib/three.min.js?v=1"></script>
+<script defer src="js/core.js?v=1"></script>
+<script defer src="js/gfx.js?v=1"></script>
+<script defer src="js/world.js?v=1"></script>
+<script defer src="js/francis.js?v=1"></script>
+<script defer src="js/buildings.js?v=1"></script>
+<script defer src="js/critters.js?v=1"></script>
+<script defer src="js/home.js?v=1"></script>
 </body>
 </html>
